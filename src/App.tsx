@@ -1,0 +1,91 @@
+import { useEffect, useRef, useState } from 'react';
+import { UNITS } from './data/curriculum.ts';
+import type { Unit } from './data/curriculum.ts';
+import { CONTENT } from './data/content.ts';
+import { finishKnown, finishLab, finishQuiz, load, save, streak } from './utils/progress.ts';
+import type { Progress } from './utils/progress.ts';
+import { World } from './components/World.tsx';
+import { STEPS, UnitScreen } from './components/UnitScreen.tsx';
+import type { StepId } from './components/UnitScreen.tsx';
+import { Notebook } from './components/Notebook.tsx';
+import { PrintScreen } from './components/PrintScreen.tsx';
+import { Star } from './components/icons.tsx';
+
+type Route =
+  | { name: 'home' } | { name: 'notebook' } | { name: 'print'; unit: Unit }
+  | { name: 'unit'; unit: Unit; step: StepId; lab?: string };
+
+// 주소: #/ 처음 화면 · #/force 단원 · #/force/lab/push 실험 · #/notebook 수첩 · #/print/force 인쇄
+function readRoute(): Route {
+  const [a, b, c] = location.hash.replace(/^#\/?/, '').split('/');
+  const open = (id: string) => UNITS.find((u) => u.id === id && u.ready);
+  if (a === 'notebook') return { name: 'notebook' };
+  if (a === 'print' && open(b)) return { name: 'print', unit: open(b)! };
+  const unit = open(a);
+  if (!unit) return { name: 'home' };
+  const step = STEPS.find((s) => s.id === b)?.id ?? 'wonder';
+  return { name: 'unit', unit, step, lab: CONTENT[unit.id].labs.find((l) => l.id === c)?.id };
+}
+
+export default function App() {
+  const [progress, setProgress] = useState(load);
+  const [route, setRoute] = useState(readRoute);
+  const main = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const onHash = () => {
+      const next = readRoute();
+      setRoute(next);
+      if (next.name !== 'home') scrollTo(0, 0);
+      main.current?.focus({ preventScroll: true });
+    };
+    addEventListener('hashchange', onHash);
+    return () => removeEventListener('hashchange', onHash);
+  }, []);
+
+  useEffect(() => {
+    document.title = route.name === 'unit' || route.name === 'print' ? `${route.unit.title} · 1you 과학교실` : route.name === 'notebook' ? '관찰 수첩 · 1you 과학교실' : '1you 과학교실';
+  }, [route]);
+
+  const change = (f: (p: Progress) => Progress) => {
+    // 다른 탭에서 저장한 것을 지우지 않게, 바꾸기 바로 전에 다시 읽어요
+    const next = f({ ...load(), term: progress.term });
+    save(next);
+    setProgress(next);
+  };
+
+  const starCount = Object.values(progress.stars).reduce((a, b) => a + b, 0);
+  const id = route.name === 'unit' ? route.unit.id : '';
+
+  return (
+    <div className={`app ${route.name === 'unit' ? `in-${route.unit.place}` : `on-${route.name}`}`}>
+      <header className="top">
+        <a className="brand" href="#/"><img src="./icon.svg" alt="" width="32" height="32" /><span><span className="brand-1you">1you </span>과학교실</span></a>
+        <ul className="stats" aria-label="내 기록">
+          <li>연속 <b>{streak(progress.days)}</b>일</li>
+          <li><Star on /><span className="wide">별 </span><b>{starCount}</b>개</li>
+          <li><a href="#/notebook">수첩 <b>{Object.keys(progress.labs).length}</b>장</a></li>
+        </ul>
+      </header>
+      <main ref={main} tabIndex={-1}>
+        {route.name === 'home' && <World progress={progress} onTerm={(term) => change((p) => ({ ...p, term }))} />}
+        {route.name === 'notebook' && <Notebook progress={progress} />}
+        {route.name === 'print' && <PrintScreen unit={route.unit} />}
+        {route.name === 'unit' && (
+          <UnitScreen
+            key={id} unit={route.unit} step={route.step} lab={route.lab} progress={progress}
+            onLab={(lab) => change((p) => finishLab(p, id, lab))}
+            onKnown={() => change((p) => finishKnown(p, id))}
+            onQuiz={(correct, solved) => change((p) => finishQuiz(p, id, correct, solved))}
+          />
+        )}
+      </main>
+      {route.name !== 'print' && (
+        <footer>
+          <p>기록은 이 기기에만 저장돼요.</p>
+          <p>만든 사람 <a href="https://www.1you.kr/">1you</a></p>
+        </footer>
+      )}
+    </div>
+  );
+}
