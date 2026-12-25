@@ -40,6 +40,19 @@ export const Log = ({ title, head, rows }: { title: string; head: string[]; rows
   <div className="log"><h3>{title}</h3><DataTable table={{ head, rows }} /></div>
 );
 
+/** 결과를 다 모은 뒤 스스로 답을 찾는 물음이에요. 틀리면 도움말을 보고 다시 골라요 */
+export function Ask({ title, options, answer, hint, yes, onRight }: { title: string; options: string[]; answer: string; hint: string; yes: string; onRight: () => void }) {
+  const [got, setGot] = useState<string>();
+  const ok = got === answer;
+  return (
+    <div className="ask">
+      <h3>{title}</h3>
+      <div className="pick"><div>{options.map((o) => <button type="button" key={o} aria-pressed={got === o} disabled={ok} onClick={() => { setGot(o); if (o === answer) onRight(); }}>{o}</button>)}</div></div>
+      <Say>{!got ? '' : ok ? yes : `다시 생각해 봐요. ${hint}`}</Say>
+    </div>
+  );
+}
+
 export interface Item { id: string; name: string; art?: ReactNode; bin: string; why: string }
 
 /** 분류: 물체를 누르고 상자를 누르면 옮겨져요. 모두 나눈 뒤 확인해요 */
@@ -139,6 +152,27 @@ export function Matcher({ pairs, left, right, onDone }: { pairs: { id: string; f
         <div><h3>{right}</h3><ul>{tos.map((p) => <li key={p.id}><button type="button" className={`chip ${no(p.id) ? 'right' : ''}`} disabled={!!no(p.id)} onClick={() => join(p.id)}><span>{p.to}</span>{!!no(p.id) && <b className="n" aria-label={`${no(p.id)}번 짝`}>{no(p.id)}</b>}</button></li>)}</ul></div>
       </div>
       <Say>{say}</Say>
+    </div>
+  );
+}
+
+/** 설계: 쓸 곳과 이용할 특징을 고르고 이름과 까닭을 적어요. 쓴 글은 저장하지 않아요 */
+export function Designer({ where, trait, traits, thing, thingHint, why, whyHint, onDone }: { where: readonly string[]; trait: string; traits: readonly string[]; thing: string; thingHint: string; why: string; whyHint: string; onDone: () => void }) {
+  const [place, setPlace] = useState<string>();
+  const [use, setUse] = useState<string>();
+  const [name, setName] = useState('');
+  const [text, setText] = useState('');
+  const [made, setMade] = useState(false);
+  const ready = !!place && !!use && name.trim().length > 0 && text.trim().length > 4;
+  useDone(made, onDone);
+  return (
+    <div className="design">
+      <Pick label="1. 어디에서 쓸까요?" options={where} value={place} onChange={setPlace} />
+      <Pick label={trait} options={traits} value={use} onChange={setUse} />
+      <label className="field"><span>{thing}</span><input value={name} maxLength={20} placeholder={thingHint} onChange={(e) => setName(e.target.value)} /></label>
+      <label className="field"><span>{why}</span><textarea value={text} maxLength={200} rows={3} placeholder={whyHint} onChange={(e) => setText(e.target.value)} /></label>
+      <div className="act"><button type="button" className="main-button" disabled={!ready} onClick={() => setMade(true)}>설계 마치기</button></div>
+      <Say>{made ? `“${name.trim()}” 설계를 마쳤어요. 쓴 글은 저장하지 않으니, 친구에게 바로 보여 주거나 종이에 옮겨 적어요.` : ready ? '다 적었어요. 설계를 마쳐요.' : '네 가지를 모두 채워요. 쓴 글은 이 화면에만 있어요.'}</Say>
     </div>
   );
 }

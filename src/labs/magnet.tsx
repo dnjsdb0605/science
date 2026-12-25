@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
-import { INK, Log, fit, Pick, Say, Slider, Sorter, Stage, ink, useDone } from './kit.tsx';
+import { Designer, INK, Log, fit, Pick, Say, Slider, Sorter, Stage, ink, useDone } from './kit.tsx';
 import type { Item, LabProps } from './kit.tsx';
 
 const RED = '#E0483A';
@@ -171,22 +171,9 @@ export function Compass({ onDone }: LabProps) {
 const WHERE = ['우리 집', '교실', '가방 속', '놀이터'] as const;
 const USE = ['철로 된 물체를 끌어당겨요', '같은 극끼리 밀어 내요', '다른 극끼리 끌어당겨요'] as const;
 
-export function Device({ onDone }: LabProps) {
-  const [where, setWhere] = useState<(typeof WHERE)[number]>();
-  const [use, setUse] = useState<(typeof USE)[number]>();
-  const [name, setName] = useState('');
-  const [why, setWhy] = useState('');
-  const ready = !!where && !!use && name.trim().length > 0 && why.trim().length > 4;
-  const [made, setMade] = useState(false);
-  useDone(made, onDone);
-  return (
-    <div className="design">
-      <Pick label="1. 어디에서 쓸까요?" options={WHERE} value={where} onChange={setWhere} />
-      <Pick label="2. 자석의 어떤 성질을 쓸까요?" options={USE} value={use} onChange={setUse} />
-      <label className="field"><span>3. 장치 이름</span><input value={name} maxLength={20} placeholder="예: 가위 척척 걸이" onChange={(e) => setName(e.target.value)} /></label>
-      <label className="field"><span>4. 어떻게 움직이고, 무엇이 편리해질까요?</span><textarea value={why} maxLength={200} rows={3} placeholder="예: 벽에 붙인 자석이 가위를 끌어당겨서, 가위를 쉽게 걸고 찾을 수 있어요." onChange={(e) => setWhy(e.target.value)} /></label>
-      <div className="act"><button type="button" className="main-button" disabled={!ready} onClick={() => setMade(true)}>설계 마치기</button></div>
-      <Say>{made ? `“${name.trim()}” 설계를 마쳤어요. 쓴 글은 저장하지 않으니, 친구에게 바로 보여 주거나 종이에 옮겨 적어요.` : ready ? '다 적었어요. 설계를 마쳐요.' : '네 가지를 모두 채워요. 쓴 글은 이 화면에만 있어요.'}</Say>
-    </div>
-  );
-}
+export const Device = ({ onDone }: LabProps) => (
+  <Designer
+    onDone={onDone} where={WHERE} trait="2. 자석의 어떤 성질을 쓸까요?" traits={USE} thing="3. 장치 이름" thingHint="예: 가위 척척 걸이"
+    why="4. 어떻게 움직이고, 무엇이 편리해질까요?" whyHint="예: 벽에 붙인 자석이 가위를 끌어당겨서, 가위를 쉽게 걸고 찾을 수 있어요."
+  />
+);

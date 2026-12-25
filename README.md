@@ -4,7 +4,7 @@
 
 사이트: https://dnjsdb0605.github.io/science/ (2026-12-25에 첫 공개)
 
-지금 열린 단원은 32개 가운데 네 개예요: 3-1 힘과 우리 생활, 4-1 자석의 이용, 5-1 지층과 화석, 6-1 산과 염기. 실험 18개, 문제 56개, 인쇄 카드 8장이 있어요.
+지금 열린 단원은 32개 가운데 여덟 개예요: 3-1 힘과 우리 생활, 동물의 생활, 4-1 자석의 이용, 물의 상태 변화, 5-1 지층과 화석, 빛의 성질, 6-1 산과 염기, 물체의 운동. 실험 39개, 문제 112개, 인쇄 카드 16장이 있어요.
 
 ## 한 단원의 다섯 걸음
 궁금해요(예상) → 실험해요 → 알아냈어요(문장 완성) → 문제 풀어요(10문제, 별 0~3개) → 진짜로 해 봐요(A4 인쇄)
@@ -15,7 +15,7 @@
 | `src/data/curriculum.ts` | 단원 32개의 학기, 이름, 자리. `ready`인 단원만 열려요 |
 | `src/data/units/<단원>.ts` | 성취기준, 궁금해요, 실험 설명, 문장, 문제, 인쇄 카드, 선생님 안내. `content.ts`에 이어요 |
 | `src/labs/<단원>.tsx` | 그 단원의 화면 실험. `labs/index.tsx`에 이름을 이어요 |
-| `src/labs/kit.tsx` | 실험이 함께 쓰는 틀: 단추 고르기, 막대, 기록표, 분류(`Sorter`), 순서(`Sequencer`), 연결(`Matcher`) |
+| `src/labs/kit.tsx` | 실험이 함께 쓰는 틀: 단추 고르기, 막대, 기록표, 분류(`Sorter`), 순서(`Sequencer`), 연결(`Matcher`), 설계(`Designer`), 결과를 보고 답하는 물음(`Ask`) |
 | `src/components/World.tsx`, `scenery.tsx`, `things.tsx` | 처음 화면, 자리마다의 풍경, 단원마다 그림 하나 |
 | `src/components/UnitScreen.tsx`, `LabScreen.tsx`, `Quiz.tsx` | 다섯 걸음, 실험, 문제 |
 | `src/components/Notebook.tsx`, `PrintScreen.tsx` | 관찰 수첩, A4 인쇄 |

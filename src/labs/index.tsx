@@ -1,14 +1,22 @@
 import type { ComponentType } from 'react';
 import type { LabProps } from './kit.tsx';
 import { Push, Scale, Seesaw, Tools } from './force.tsx';
+import { Body, Borrow, Gadget, Group, Webfoot } from './animal.tsx';
 import { Compass, Device, Poles, Reach, Stick } from './magnet.tsx';
+import { Catcher, Dew, Dryboil, Freeze, States } from './water.tsx';
+import { Bend, Darkbox, Lenswork, Mirror, Optic, Straight } from './light.tsx';
+import { Brake, Guard, Place, Promise_, Speed } from './motion.tsx';
 import { Cliff, Fossil, Layers, Past, Rocks } from './strata.tsx';
 import { Indicator, Mix, React_, Use } from './acid.tsx';
 
 /** 실험 이름(LabInfo.id)과 화면을 이어요 */
 export const LABS: Record<string, ComponentType<LabProps>> = {
   push: Push, seesaw: Seesaw, scale: Scale, tools: Tools,
+  group: Group, body: Body, webfoot: Webfoot, borrow: Borrow, gadget: Gadget,
   stick: Stick, reach: Reach, poles: Poles, compass: Compass, device: Device,
+  states: States, freeze: Freeze, dryboil: Dryboil, dew: Dew, catcher: Catcher,
+  darkbox: Darkbox, straight: Straight, mirror: Mirror, bend: Bend, lenswork: Lenswork, optic: Optic,
+  place: Place, speed: Speed, brake: Brake, guard: Guard, promise: Promise_,
   cliff: Cliff, layers: Layers, rocks: Rocks, fossil: Fossil, past: Past,
   indicator: Indicator, react: React_, mix: Mix, use: Use,
 };
