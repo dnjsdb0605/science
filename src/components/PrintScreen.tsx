@@ -24,7 +24,7 @@ export function PrintScreen({ unit }: { unit: Unit }) {
           </div>
           <section><h2>이렇게 해요</h2><ol>{card.steps.map((x) => <li key={x}>{x}</li>)}</ol></section>
           <section><h2>기록해요</h2><DataTable table={card.table} /></section>
-          <section className="think"><h2>생각해요</h2>{card.think.map((x) => <div key={x}><p>{x}</p><div className={x.includes('그려') ? 'box' : 'lines'} /></div>)}</section>
+          <section className="think"><h2>생각해요</h2>{card.think.map((x) => <div key={x}><p>{x}</p><div className={x.match(/그려|그리고,/) ? 'box' : 'lines'} /></div>)}</section>
         </article>
       ))}
       <article className="a4">

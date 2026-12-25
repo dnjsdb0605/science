@@ -53,6 +53,23 @@ export function Ask({ title, options, answer, hint, yes, onRight }: { title: str
   );
 }
 
+/** x, y: 물음표 자리 · tx, ty: 가리키는 곳 */
+export interface Spot { name: string; text: string; x: number; y: number; tx: number; ty: number }
+
+/** 관찰: 물음표를 눌러 특징을 찾아요. 찾은 것은 밖에서 기억해요 */
+export function Spotter({ label, h = 310, art, spots, seen, onSee }: { label: string; h?: number; art: ReactNode; spots: Spot[]; seen: string[]; onSee: (name: string) => void }) {
+  const [at, setAt] = useState<Spot>();
+  return (
+    <>
+      <div className="spotter" style={fit(h)}>
+        <Stage label={label} h={h}>{art}{spots.map((s) => <g key={s.name}><path d={`M${s.x} ${s.y}L${s.tx} ${s.ty}`} stroke={INK} strokeWidth="3" /><circle cx={s.tx} cy={s.ty} r="5" fill="#fff" {...ink} /></g>)}</Stage>
+        {spots.map((s, i) => <button type="button" key={s.name} className={`lens ${seen.includes(s.name) ? 'seen' : ''}`} style={{ left: `${s.x / 6.4}%`, top: `${(s.y / h) * 100}%` }} aria-pressed={at === s} aria-label={`${i + 1}번 살펴보기`} onClick={() => { setAt(s); onSee(s.name); }}>{seen.includes(s.name) ? i + 1 : '?'}</button>)}
+      </div>
+      <Say>{at ? <><b>{at.name}</b> {at.text}</> : '물음표를 눌러 특징을 찾아요.'}</Say>
+    </>
+  );
+}
+
 export interface Item { id: string; name: string; art?: ReactNode; bin: string; why: string }
 
 /** 분류: 물체를 누르고 상자를 누르면 옮겨져요. 모두 나눈 뒤 확인해요 */

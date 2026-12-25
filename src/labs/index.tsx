@@ -6,6 +6,10 @@ import { Compass, Device, Poles, Reach, Stick } from './magnet.tsx';
 import { Catcher, Dew, Dryboil, Freeze, States } from './water.tsx';
 import { Bend, Darkbox, Lenswork, Mirror, Optic, Straight } from './light.tsx';
 import { Brake, Guard, Place, Promise_, Speed } from './motion.tsx';
+import { Habitat, Inside, Leaf, Mimic, Pond, Product } from './plant.tsx';
+import { Effect, Igneous, Model, Quake, River, Stream, Volcano } from './land.tsx';
+import { Dissolve, Howmuch, Life, Thick, Warm, Weigh } from './solution.tsx';
+import { Cell, Leaflight, Leafwater, Organ, Root, Stem, Waterway } from './plantbody.tsx';
 import { Cliff, Fossil, Layers, Past, Rocks } from './strata.tsx';
 import { Indicator, Mix, React_, Use } from './acid.tsx';
 
@@ -17,6 +21,10 @@ export const LABS: Record<string, ComponentType<LabProps>> = {
   states: States, freeze: Freeze, dryboil: Dryboil, dew: Dew, catcher: Catcher,
   darkbox: Darkbox, straight: Straight, mirror: Mirror, bend: Bend, lenswork: Lenswork, optic: Optic,
   place: Place, speed: Speed, brake: Brake, guard: Guard, promise: Promise_,
+  leaf: Leaf, habitat: Habitat, pond: Pond, inside: Inside, mimic: Mimic, product: Product,
+  stream: Stream, river: River, volcano: Volcano, model: Model, igneous: Igneous, effect: Effect, quake: Quake,
+  dissolve: Dissolve, weigh: Weigh, howmuch: Howmuch, warm: Warm, thick: Thick, life: Life,
+  cell: Cell, root: Root, stem: Stem, leafwater: Leafwater, leaflight: Leaflight, organ: Organ, waterway: Waterway,
   cliff: Cliff, layers: Layers, rocks: Rocks, fossil: Fossil, past: Past,
   indicator: Indicator, react: React_, mix: Mix, use: Use,
 };
