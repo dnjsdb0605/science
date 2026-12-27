@@ -20,6 +20,10 @@ import { Bendfloat, Cupair, Pour, Scratch, Sortmat, Sortstate, Useful } from './
 import { Moondays, Moonface, Moonorder, Planets, Planetsort, Polaris, Starplanet } from './night.tsx';
 import { Cleanup, Funnel, Mixwhat, Oil, Saltsand, Sieve } from './mixture.tsx';
 import { Angle, Dayheight, Lamp, Seasonsort, Tilt, Yearlong } from './season.tsx';
+import { Airround, Coast, Globe, Landsea, Mudflat, Saltleft, Tide } from './sea.tsx';
+import { Ecosort, Foodchain, Foodweb, Nutrient, Pollute, Protect, Webloss } from './eco.tsx';
+import { Dewfog, Dewsort, Highlow, Seabreeze, Weatherlife, Weatherlog } from './weather.tsx';
+import { Afterburn, Candlejar, Changesort, Co2care, Flame, Ignite, Putout } from './burn.tsx';
 
 /** 실험 이름(LabInfo.id)과 화면을 이어요 */
 export const LABS: Record<string, ComponentType<LabProps>> = {
@@ -43,4 +47,8 @@ export const LABS: Record<string, ComponentType<LabProps>> = {
   moonface: Moonface, moondays: Moondays, moonorder: Moonorder, planets: Planets, planetsort: Planetsort, starplanet: Starplanet, polaris: Polaris,
   mixwhat: Mixwhat, sieve: Sieve, oil: Oil, saltsand: Saltsand, funnel: Funnel, cleanup: Cleanup,
   angle: Angle, dayheight: Dayheight, yearlong: Yearlong, lamp: Lamp, tilt: Tilt, seasonsort: Seasonsort,
+  airround: Airround, coast: Coast, globe: Globe, landsea: Landsea, mudflat: Mudflat, saltleft: Saltleft, tide: Tide,
+  ecosort: Ecosort, foodchain: Foodchain, foodweb: Foodweb, nutrient: Nutrient, pollute: Pollute, protect: Protect, webloss: Webloss,
+  dewfog: Dewfog, dewsort: Dewsort, highlow: Highlow, seabreeze: Seabreeze, weatherlife: Weatherlife, weatherlog: Weatherlog,
+  afterburn: Afterburn, candlejar: Candlejar, changesort: Changesort, co2care: Co2care, flame: Flame, ignite: Ignite, putout: Putout,
 };
