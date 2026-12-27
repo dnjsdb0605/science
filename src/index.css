@@ -333,6 +333,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   .data { font-size: 15px; }
   .data th, .data td { padding: 6px 8px; }
   .a4 { padding: 18px; min-height: 0; }
+  .a4 .lab-list td:nth-child(-n+2) { white-space: normal; }
   .a4-cols { grid-template-columns: 1fr; }
   .bars p { grid-template-columns: 110px 1fr; }
 }

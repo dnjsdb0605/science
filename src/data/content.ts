@@ -1,6 +1,10 @@
 import type { UnitContent } from './types.ts';
 import { force } from './units/force.ts';
 import { animal } from './units/animal.ts';
+import { body } from './units/body.ts';
+import { earth } from './units/earth.ts';
+import { life } from './units/life.ts';
+import { micro } from './units/micro.ts';
 import { land } from './units/land.ts';
 import { light } from './units/light.ts';
 import { magnet } from './units/magnet.ts';
@@ -13,4 +17,4 @@ import { water } from './units/water.ts';
 import { acid } from './units/acid.ts';
 
 /** 열린 단원의 내용. 새 단원은 여기에 더하고 curriculum.ts에 'ready'를 넣어요 */
-export const CONTENT: Record<string, UnitContent> = { force, animal, plant, magnet, water, land, strata, light, solution, acid, motion, plantbody };
+export const CONTENT: Record<string, UnitContent> = { force, animal, plant, life, magnet, water, land, micro, strata, light, solution, body, acid, motion, plantbody, earth };

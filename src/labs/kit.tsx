@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { DataTable } from '../components/Quiz.tsx';
 import { Mark } from '../components/icons.tsx';
 import { shuffle } from '../utils/deck.ts';
+import { josa } from '../utils/josa.ts';
 
 export interface LabProps { onDone: () => void }
 export const INK = '#1B2433';
@@ -191,5 +192,50 @@ export function Designer({ where, trait, traits, thing, thingHint, why, whyHint,
       <div className="act"><button type="button" className="main-button" disabled={!ready} onClick={() => setMade(true)}>설계 마치기</button></div>
       <Say>{made ? `“${name.trim()}” 설계를 마쳤어요. 쓴 글은 저장하지 않으니, 친구에게 바로 보여 주거나 종이에 옮겨 적어요.` : ready ? '다 적었어요. 설계를 마쳐요.' : '네 가지를 모두 채워요. 쓴 글은 이 화면에만 있어요.'}</Say>
     </div>
+  );
+}
+
+export interface Factor { id: string; name: string; yes: string; no: string }
+export type Setting = Record<string, boolean>;
+
+/** 조절: 알아볼 조건 하나만 다르게 하고 나머지는 같게 해서 두 가지를 견줘요. 조건을 모두 알아내면 children(물음)이 나와요 */
+export function Fair({ factors, things, wait, before, good, tell, art, children }: { factors: Factor[]; things: [string, string]; wait: string; before: string; good: (s: Setting) => boolean; tell: (s: Setting) => string; art: (s: Setting, after: boolean) => ReactNode; children: ReactNode }) {
+  const [aim, setAim] = useState<string>();
+  const [set, setSet] = useState<Setting[]>(() => [0, 1].map(() => Object.fromEntries(factors.map((f) => [f.id, true]))));
+  const [after, setAfter] = useState(false);
+  const [rows, setRows] = useState<Record<string, string[]>>({});
+  const [say, setSay] = useState('먼저 알아보고 싶은 조건을 골라요.');
+  const factor = factors.find((f) => f.id === aim);
+  const change = (i: number, id: string, v: boolean) => {
+    setSet(set.map((s, k) => (k === i ? { ...s, [id]: v } : s)));
+    setAfter(false);
+    setSay('조건을 다 맞췄으면 결과를 봐요.');
+  };
+  const run = () => {
+    if (!factor) return;
+    const [a, b] = set;
+    const other = factors.find((f) => f !== factor && a[f.id] !== b[f.id]);
+    if (other) return setSay(`${josa(other.name, '이', '가')} 서로 달라요. ${factor.name}만 다르게 해야 무엇 때문인지 알 수 있어요.`);
+    if (a[factor.id] === b[factor.id]) return setSay(`두 가지의 조건이 똑같아요. ${factor.name}만 서로 다르게 해요.`);
+    setAfter(true);
+    if (good(a) === good(b)) return setSay('둘 다 잘 자라지 않아서 견줄 수 없어요. 같게 한 조건을 알맞게 바꿔 봐요.');
+    const [y, n] = a[factor.id] ? [a, b] : [b, a];
+    setRows({ ...rows, [factor.id]: [factor.name, `${factor.yes}: ${tell(y)}`, `${factor.no}: ${tell(n)}`] });
+    setSay(`${factor.name}만 다르게 했더니 결과가 달라졌어요.`);
+  };
+  return (
+    <>
+      <Pick label="알아보고 싶은 조건" options={factors.map((f) => f.id)} value={aim} name={(id) => factors.find((f) => f.id === id)!.name} onChange={(id) => { setAim(id); setAfter(false); setSay(`${factors.find((f) => f.id === id)!.name}만 다르게 하고, 나머지는 같게 해요.`); }} />
+      <Stage label={after ? things.map((t, i) => `${t}: ${tell(set[i])}`).join(', ') : before} h={290}>
+        {set.map((s, i) => <g key={i}><g transform={`translate(${170 + i * 300} 0)`}>{art(s, after)}</g><text x={170 + i * 300} y="282" textAnchor="middle" fontSize="20" fontWeight="700" fill={INK}>{things[i]}</text></g>)}
+      </Stage>
+      <div className="controls two">
+        {set.map((s, i) => <fieldset key={i}><legend>{things[i]}</legend>{factors.map((f) => <Pick key={f.id} label={f.name} options={[f.yes, f.no]} value={s[f.id] ? f.yes : f.no} onChange={(v) => change(i, f.id, v === f.yes)} />)}</fieldset>)}
+      </div>
+      <div className="controls"><button type="button" className="main-button" disabled={!aim || after} onClick={run}>{wait}</button></div>
+      <Say>{say}</Say>
+      {Object.keys(rows).length > 0 && <Log title="기록표" head={['다르게 한 조건', '결과 1', '결과 2']} rows={factors.filter((f) => rows[f.id]).map((f) => rows[f.id])} />}
+      {factors.every((f) => rows[f.id]) ? children : Object.keys(rows).length > 0 && <p>이제 다른 조건도 알아봐요.</p>}
+    </>
   );
 }
