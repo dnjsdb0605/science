@@ -18,11 +18,12 @@
 | `src/labs/kit.tsx` | 실험이 함께 쓰는 틀: 단추 고르기, 막대, 기록표, 분류(`Sorter`), 순서(`Sequencer`), 연결(`Matcher`), 설계(`Designer`), 결과를 보고 답하는 물음(`Ask`), 물음표를 눌러 찾는 관찰(`Spotter`), 조건 하나만 다르게 하는 실험(`Fair`) |
 | `src/components/World.tsx`, `scenery.tsx`, `things.tsx` | 처음 화면, 자리마다의 풍경, 단원마다 그림 하나 |
 | `src/components/UnitScreen.tsx`, `LabScreen.tsx`, `Quiz.tsx` | 다섯 걸음, 실험, 문제 |
+| `src/components/BoardScreen.tsx` | 전자칠판용 큰 실험 화면. 그림은 왼쪽, 단추와 글은 오른쪽에 크게 보여 줘요(`index.css`의 `.board`). 시범용이라 별과 수첩에 기록하지 않아요. 새 실험은 `Stage`나 `Spotter`를 쓰면 저절로 맞춰져요 |
 | `src/components/Notebook.tsx`, `PrintScreen.tsx` | 관찰 수첩, A4 인쇄 |
 | `src/utils/progress.ts` | 별·실험·연속 출석 저장 (localStorage `science_v1`) |
 | `tools/og.html` | 링크 미리보기 그림의 원본. 사이트에는 들어가지 않아요 |
 
-주소: `#/` 처음 화면 · `#/force/lab/push` 실험 · `#/notebook` 수첩 · `#/print/force` 인쇄
+주소: `#/` 처음 화면 · `#/force/lab/push` 실험 · `#/notebook` 수첩 · `#/print/force` 인쇄 · `#/board/force/push` 전자칠판
 
 ## 새 단원 열기
 1. `science-plan/units.md`에서 성취기준과 넣지 않을 것을 읽어요.

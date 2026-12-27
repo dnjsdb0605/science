@@ -26,11 +26,13 @@ export function LabScreen({ c, lab, isDone, onDone }: Props) {
         </ul>
       </nav>
       <Bench key={info.id} info={info} unitId={c.id} next={next} onDone={() => onDone(info.id)} />
+      <p className="to-board"><a href={`#/board/${c.id}/${info.id}`}>전자칠판에서 크게 보기</a></p>
     </section>
   );
 }
 
-function Bench({ info, unitId, next, onDone }: { info: LabInfo; unitId: string; next?: LabInfo; onDone: () => void }) {
+/** board: 전자칠판 화면이에요. 기록하지 않고, 다음 실험도 전자칠판 화면으로 열어요 */
+export function Bench({ info, unitId, next, board, onDone }: { info: LabInfo; unitId: string; next?: LabInfo; board?: boolean; onDone: () => void }) {
   const Lab = LABS[info.id];
   const [over, setOver] = useState(false);
   const told = useRef(false);
@@ -50,8 +52,8 @@ function Bench({ info, unitId, next, onDone }: { info: LabInfo; unitId: string; 
       <div className="found" role="status">
         {over && (
           <>
-            <div><p className="found-head"><Check /> 수첩에 붙였어요</p><p>{info.found}</p></div>
-            <a className="main-button" href={next ? `#/${unitId}/lab/${next.id}` : `#/${unitId}/know`}>{next ? '다음 실험' : '알아낸 것 정리하기'}</a>
+            <div><p className="found-head"><Check /> {board ? '알아냈어요' : '수첩에 붙였어요'}</p><p>{info.found}</p></div>
+            {(next || !board) && <a className="main-button" href={!next ? `#/${unitId}/know` : board ? `#/board/${unitId}/${next.id}` : `#/${unitId}/lab/${next.id}`}>{next ? '다음 실험' : '알아낸 것 정리하기'}</a>}
           </>
         )}
       </div>

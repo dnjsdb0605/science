@@ -1,6 +1,6 @@
 // 실험이 함께 쓰는 틀이에요. 끌기 대신 눌러서 옮기니 전자칠판과 태블릿에서도 쉬워요.
 import { useEffect, useState } from 'react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { DataTable } from '../components/Quiz.tsx';
 import { Mark } from '../components/icons.tsx';
 import { shuffle } from '../utils/deck.ts';
@@ -15,8 +15,8 @@ export function useDone(cond: boolean, onDone: () => void) {
   useEffect(() => { if (cond) onDone(); }, [cond]); // eslint-disable-line
 }
 
-/** 그림과 단추가 한 화면에 함께 보이게, 화면 높이의 반을 넘지 않는 너비예요 */
-export const fit = (h: number) => ({ maxWidth: `max(340px, min(760px, ${Math.round((43 * 640) / h)}svh))` });
+/** 그림과 단추가 한 화면에 함께 보이게, 화면 높이의 반을 넘지 않는 너비예요. --h는 전자칠판 화면(index.css의 .board)이 그림 크기를 정할 때 써요 */
+export const fit = (h: number) => ({ maxWidth: `max(340px, min(760px, ${Math.round((43 * 640) / h)}svh))`, '--h': h }) as CSSProperties;
 
 export const Stage = ({ label, h = 320, children }: { label: string; h?: number; children: ReactNode }) => (
   <svg className="stage" style={fit(h)} viewBox={`0 0 640 ${h}`} role="img" aria-label={label}>{children}</svg>

@@ -8,23 +8,27 @@ import { World } from './components/World.tsx';
 import { STEPS, UnitScreen } from './components/UnitScreen.tsx';
 import type { StepId } from './components/UnitScreen.tsx';
 import { Notebook } from './components/Notebook.tsx';
+import { BoardScreen } from './components/BoardScreen.tsx';
 import { PrintScreen } from './components/PrintScreen.tsx';
 import { Star } from './components/icons.tsx';
 
 type Route =
   | { name: 'home' } | { name: 'notebook' } | { name: 'print'; unit: Unit }
+  | { name: 'board'; unit: Unit; lab?: string }
   | { name: 'unit'; unit: Unit; step: StepId; lab?: string };
 
-// 주소: #/ 처음 화면 · #/force 단원 · #/force/lab/push 실험 · #/notebook 수첩 · #/print/force 인쇄
+// 주소: #/ 처음 화면 · #/force 단원 · #/force/lab/push 실험 · #/notebook 수첩 · #/print/force 인쇄 · #/board/force/push 전자칠판
 function readRoute(): Route {
   const [a, b, c] = location.hash.replace(/^#\/?/, '').split('/');
   const open = (id: string) => UNITS.find((u) => u.id === id && u.ready);
   if (a === 'notebook') return { name: 'notebook' };
   if (a === 'print' && open(b)) return { name: 'print', unit: open(b)! };
+  const labOf = (u: Unit) => CONTENT[u.id].labs.find((l) => l.id === c)?.id;
+  if (a === 'board' && open(b)) return { name: 'board', unit: open(b)!, lab: labOf(open(b)!) };
   const unit = open(a);
   if (!unit) return { name: 'home' };
   const step = STEPS.find((s) => s.id === b)?.id ?? 'wonder';
-  return { name: 'unit', unit, step, lab: CONTENT[unit.id].labs.find((l) => l.id === c)?.id };
+  return { name: 'unit', unit, step, lab: labOf(unit) };
 }
 
 export default function App() {
@@ -44,7 +48,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = route.name === 'unit' || route.name === 'print' ? `${route.unit.title} · 1you 과학교실` : route.name === 'notebook' ? '관찰 수첩 · 1you 과학교실' : '1you 과학교실';
+    document.title = 'unit' in route ? `${route.unit.title} · 1you 과학교실` : route.name === 'notebook' ? '관찰 수첩 · 1you 과학교실' : '1you 과학교실';
   }, [route]);
 
   const change = (f: (p: Progress) => Progress) => {
@@ -56,6 +60,8 @@ export default function App() {
 
   const starCount = Object.values(progress.stars).reduce((a, b) => a + b, 0);
   const id = route.name === 'unit' ? route.unit.id : '';
+
+  if (route.name === 'board') return <div className={`app in-${route.unit.place}`}><BoardScreen unit={route.unit} lab={route.lab} /></div>;
 
   return (
     <div className={`app ${route.name === 'unit' ? `in-${route.unit.place}` : `on-${route.name}`}`}>
