@@ -104,6 +104,7 @@ export function World({ progress, onTerm }: Props) {
             })}
           </ol>
           <div className="lift">
+            {mine.some((u) => u.ready) && <a href={`#/sheets/${term}`}>관찰 기록지 인쇄</a>}
             <button type="button" onClick={() => go('sky')}><span aria-hidden="true">↑</span> 하늘과 우주로</button>
             <button type="button" onClick={() => go('forest')}><span aria-hidden="true">↓</span> 마을과 땅속으로</button>
           </div>

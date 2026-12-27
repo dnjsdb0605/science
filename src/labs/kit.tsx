@@ -63,7 +63,7 @@ export function Spotter({ label, h = 310, art, spots, seen, onSee }: { label: st
   return (
     <>
       <div className="spotter" style={fit(h)}>
-        <Stage label={label} h={h}>{art}{spots.map((s) => <g key={s.name}><path d={`M${s.x} ${s.y}L${s.tx} ${s.ty}`} stroke={INK} strokeWidth="3" /><circle cx={s.tx} cy={s.ty} r="5" fill="#fff" {...ink} /></g>)}</Stage>
+        <Stage label={label} h={h}>{art}{spots.map((s) => <g key={s.name}><path d={`M${s.x} ${s.y}L${s.tx} ${s.ty}`} stroke="#fff" strokeWidth="7" /><path d={`M${s.x} ${s.y}L${s.tx} ${s.ty}`} stroke={INK} strokeWidth="3" /><circle cx={s.tx} cy={s.ty} r="5" fill="#fff" {...ink} /></g>)}</Stage>
         {spots.map((s, i) => <button type="button" key={s.name} className={`lens ${seen.includes(s.name) ? 'seen' : ''}`} style={{ left: `${s.x / 6.4}%`, top: `${(s.y / h) * 100}%` }} aria-pressed={at === s} aria-label={`${i + 1}번 살펴보기`} onClick={() => { setAt(s); onSee(s.name); }}>{seen.includes(s.name) ? i + 1 : '?'}</button>)}
       </div>
       <Say>{at ? <><b>{at.name}</b> {at.text}</> : '물음표를 눌러 특징을 찾아요.'}</Say>
@@ -123,7 +123,8 @@ export function Sorter({ items, bins, check, onDone, detail }: { items: Item[]; 
 }
 
 /** 순서: 일어난 차례대로 눌러요 */
-export function Sequencer({ steps, onDone, ask }: { steps: { name: string; art?: ReactNode; hint: string }[]; onDone: () => void; ask: string }) {
+export function Sequencer({ steps: given, onDone, ask }: { steps: { name: string; art?: ReactNode; hint: string }[]; onDone: () => void; ask: string }) {
+  const [steps] = useState(given); // 진도를 저장해서 화면을 다시 그려도 카드가 바뀌지 않게 처음 것을 써요
   const [order] = useState(() => {
     const o = shuffle(steps);
     return o.every((x, i) => x === steps[i]) ? [...o].reverse() : o;

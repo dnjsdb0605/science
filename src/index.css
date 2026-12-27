@@ -41,6 +41,26 @@ main:focus, h2:focus { outline: none; }
 .stats a { display: inline-flex; align-items: center; gap: 5px; min-height: 48px; }
 .star { width: 20px; height: 20px; }
 .stars { display: inline-flex; }
+.account { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 4px 14px 4px 10px; border: 2px solid #fff; background: none; color: #fff; font: 700 15px/1.2 var(--label); }
+.account:hover { background: #fff; color: var(--ink); }
+.account svg { flex: none; width: 24px; height: 24px; }
+.account span { max-width: 8em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account i { position: absolute; top: -5px; right: -5px; width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 50%; background: var(--mark); }
+.login { width: min(500px, calc(100vw - 28px)); margin: auto; padding: 26px 28px; border: 0; border-top: 10px solid var(--mark); background: #fff; color: var(--ink); font-size: 17px; line-height: 1.6; white-space: normal; }
+.login::backdrop { background: rgb(20 28 42 / .65); }
+.login h2 { margin: 0 0 12px; font: 700 26px/1.3 var(--label); }
+.login p { margin: 0 0 12px; white-space: normal; }
+.login .small, .login small { color: var(--muted); font-size: 15px; }
+.login .small { margin: 0; }
+.login .small a { display: inline-flex; align-items: center; min-height: 48px; }
+.login-care { padding: 10px 14px; background: var(--tint); }
+.login-alert { color: var(--bad); font-weight: 700; }
+.login-move { display: flex; align-items: center; gap: 12px; min-height: 48px; line-height: 1.45; }
+.login-move input { flex: none; width: 26px; height: 26px; margin: 0; accent-color: var(--ink); }
+.login-move small { display: block; }
+.login-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 12px; }
+.login-buttons .main-button { flex: 1 1 auto; }
+
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 22px clamp(14px, 3vw, 32px); font-size: 15px; color: var(--muted); }
 .on-home footer { background: #4A2F1B; color: #F3EADF; }
 
@@ -98,6 +118,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
 .term-units small { font-size: 14px; color: var(--muted); }
 .term-units a small { color: var(--ink); }
 .lift { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.lift a { display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: 4px; font-weight: 700; }
 .lift button { min-height: 48px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
 
 .rail { position: fixed; z-index: 10; left: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; background: rgb(27 36 51 / .92); color: #fff; padding: 8px 0; }
@@ -355,11 +376,43 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
 .think > div { flex: 1; display: flex; flex-direction: column; }
 .lines { flex: 1; min-height: 20mm; background: linear-gradient(transparent 38px, #8894A8 38px 39px, transparent 39px) 0 0 / 100% 40px; }
 .box { flex: 1; min-height: 40mm; margin-top: 2mm; border: 1.5px solid var(--ink); }
+/* 관찰 기록지 묶음: 한 장에 실험 두 개 */
+.print-picks { display: flex; flex-wrap: wrap; gap: 0 18px; }
+.print-picks label { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 700; cursor: pointer; }
+.print-picks input { width: 24px; height: 24px; accent-color: var(--ink); }
+.a4-sheet { height: 296.5mm; padding-bottom: 13mm; gap: 3mm; }
+.record { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 2mm; font-size: 11.5pt; line-height: 1.45; }
+.record + .record { padding-top: 4mm; border-top: 1.5px dashed var(--muted); }
+.a4 .record h2 { margin: 0; font-size: 15pt; }
+.write { display: flex; align-items: flex-end; gap: 3mm; height: 9mm; flex: none; }
+.write i { flex: 1; border-bottom: 1px solid var(--muted); }
+.record-body { flex: 1; min-height: 0; display: grid; gap: 4mm; }
+.record-body.two { grid-template-columns: 2fr 3fr; }
+.record-draw { display: flex; flex-direction: column; min-height: 0; }
+.record-draw .box, .record > .box { min-height: 0; margin-top: 1mm; }
+.a4 .record .data { height: 100%; font-size: 11pt; line-height: 1.3; }
+.a4 .record .data :is(th, td) { height: auto; padding: 1mm 2mm; }
+.a4 .record .data th { height: 8mm; }
+.a4 .record .data td:empty::before { content: '\00a0'; }
+.a4 .record .data:not(:has(tbody tr + tr)) th { width: auto; }
+.a4:has(.page-no) { position: relative; }
+.a4:has(.page-no):not(.a4-sheet) { gap: 3.5mm; }
+.page-no { position: absolute; inset: auto 0 5mm; text-align: center; font-size: 10.5pt; }
+.a4-cover h1 { font-size: 34pt; margin-top: 6mm; }
+.a4-cover .who { font-size: 15pt; padding: 3mm 0 5mm; }
+.a4 .toc { table-layout: auto; font-size: 11.5pt; }
+.a4 .toc td:first-child { width: 36mm; }
+.a4 .toc :is(th, td):last-child { width: 13mm; text-align: center; }
+.todo-box { display: inline-block; margin-right: 5mm; line-height: 1.7; }
+.todo-box::before { content: ''; display: inline-block; width: 3.6mm; height: 3.6mm; margin-right: 1.5mm; border: 1.5px solid var(--ink); vertical-align: -.4mm; }
 .source { margin-top: auto; font-size: 10pt; color: var(--muted); }
 
 @media (max-width: 720px) {
   .brand-1you, .stats .wide { display: none; }
   .stats { gap: 4px 12px; font-size: 14px; }
+  .account { width: 48px; padding: 0; }
+  .account span { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .login { padding: 20px; }
   .terms { grid-template-columns: repeat(4, 1fr); }
   .terms button:nth-child(4) { border-right: 0; }
   .terms button:nth-child(-n+4) { border-bottom: 2px solid var(--ink); }
@@ -379,10 +432,14 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   .data th, .data td { padding: 6px 8px; }
   .a4 { padding: 18px; min-height: 0; }
   .a4 .lab-list td:nth-child(-n+2) { white-space: normal; }
-  .a4-cols { grid-template-columns: 1fr; }
+  .a4-cols, .record-body.two { grid-template-columns: 1fr; }
+  .a4-sheet { height: auto; }
+  .record-draw .box, .record > .box { min-height: 40mm; }
+  .a4 .record .data { font-size: 10pt; }
+  .print-bar { position: static; }
   .bars p { grid-template-columns: 110px 1fr; }
 }
-@media (max-width: 359px) {
+@media (max-width: 429px) {
   .stats li:first-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

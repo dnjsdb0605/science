@@ -16,6 +16,10 @@ import { Bean, Butterfly, Grow, Pupa, Sprout, Stages, Years } from './life.tsx';
 import { Bacteria, Biotech, Fungi, Impact, Kinds, Moldy, Protist } from './micro.tsx';
 import { Arm, Blood, Bones, Breath, Care, Digest, Exercise, Parts } from './body.tsx';
 import { Cause, Chair, Daynight, Orbit, Starpath, Sunpath } from './earth.tsx';
+import { Bendfloat, Cupair, Pour, Scratch, Sortmat, Sortstate, Useful } from './matter.tsx';
+import { Moondays, Moonface, Moonorder, Planets, Planetsort, Polaris, Starplanet } from './night.tsx';
+import { Cleanup, Funnel, Mixwhat, Oil, Saltsand, Sieve } from './mixture.tsx';
+import { Angle, Dayheight, Lamp, Seasonsort, Tilt, Yearlong } from './season.tsx';
 
 /** 실험 이름(LabInfo.id)과 화면을 이어요 */
 export const LABS: Record<string, ComponentType<LabProps>> = {
@@ -35,4 +39,8 @@ export const LABS: Record<string, ComponentType<LabProps>> = {
   fungi: Fungi, moldy: Moldy, protist: Protist, bacteria: Bacteria, kinds: Kinds, impact: Impact, biotech: Biotech,
   bones: Bones, arm: Arm, digest: Digest, breath: Breath, blood: Blood, parts: Parts, exercise: Exercise, care: Care,
   sunpath: Sunpath, starpath: Starpath, chair: Chair, daynight: Daynight, orbit: Orbit, cause: Cause,
+  scratch: Scratch, bendfloat: Bendfloat, sortmat: Sortmat, pour: Pour, cupair: Cupair, sortstate: Sortstate, useful: Useful,
+  moonface: Moonface, moondays: Moondays, moonorder: Moonorder, planets: Planets, planetsort: Planetsort, starplanet: Starplanet, polaris: Polaris,
+  mixwhat: Mixwhat, sieve: Sieve, oil: Oil, saltsand: Saltsand, funnel: Funnel, cleanup: Cleanup,
+  angle: Angle, dayheight: Dayheight, yearlong: Yearlong, lamp: Lamp, tilt: Tilt, seasonsort: Seasonsort,
 };

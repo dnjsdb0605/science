@@ -15,6 +15,10 @@ import { solution } from './units/solution.ts';
 import { strata } from './units/strata.ts';
 import { water } from './units/water.ts';
 import { acid } from './units/acid.ts';
+import { matter } from './units/matter.ts';
+import { night } from './units/night.ts';
+import { mixture } from './units/mixture.ts';
+import { season } from './units/season.ts';
 
 /** 열린 단원의 내용. 새 단원은 여기에 더하고 curriculum.ts에 'ready'를 넣어요 */
-export const CONTENT: Record<string, UnitContent> = { force, animal, plant, life, magnet, water, land, micro, strata, light, solution, body, acid, motion, plantbody, earth };
+export const CONTENT: Record<string, UnitContent> = { force, animal, plant, life, magnet, water, land, micro, strata, light, solution, body, acid, motion, plantbody, earth, matter, night, mixture, season };
