@@ -295,6 +295,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
 .board .match-cols { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; }
 .board .match-cols .chip { flex-wrap: wrap; }
 .board .match-cols .chip > span { flex: 1; min-width: 4em; }
+.board .match-cols:has(li:nth-child(6)) ul { gap: 6px; margin-top: 4px; }
+.board .match-cols:has(li:nth-child(6)) .chip { min-height: 48px; padding-block: 2px; }
+.board .match-cols:has(li:nth-child(6)) .chip svg { height: 40px; width: auto; }
 .board :is(.pick button, .chip, .main-button, .sub-button) { max-width: 100%; }
 /* 결과 문장은 아래로 밀려도 늘 보이게 붙여 둬요 */
 .board-body > .say { position: sticky; bottom: calc(var(--pad) / var(--zoom) * -1); z-index: 2; padding: 6px 0; background: #fff; }

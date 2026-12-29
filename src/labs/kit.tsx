@@ -176,7 +176,7 @@ export function Matcher({ pairs, left, right, onDone }: { pairs: { id: string; f
 }
 
 /** 설계: 쓸 곳과 이용할 특징을 고르고 이름과 까닭을 적어요. 쓴 글은 저장하지 않아요 */
-export function Designer({ where, trait, traits, thing, thingHint, why, whyHint, onDone }: { where: readonly string[]; trait: string; traits: readonly string[]; thing: string; thingHint: string; why: string; whyHint: string; onDone: () => void }) {
+export function Designer({ first = '1. 어디에서 쓸까요?', where, trait, traits, thing, thingHint, why, whyHint, onDone }: { first?: string; where: readonly string[]; trait: string; traits: readonly string[]; thing: string; thingHint: string; why: string; whyHint: string; onDone: () => void }) {
   const [place, setPlace] = useState<string>();
   const [use, setUse] = useState<string>();
   const [name, setName] = useState('');
@@ -186,7 +186,7 @@ export function Designer({ where, trait, traits, thing, thingHint, why, whyHint,
   useDone(made, onDone);
   return (
     <div className="design">
-      <Pick label="1. 어디에서 쓸까요?" options={where} value={place} onChange={setPlace} />
+      <Pick label={first} options={where} value={place} onChange={setPlace} />
       <Pick label={trait} options={traits} value={use} onChange={setUse} />
       <label className="field"><span>{thing}</span><input value={name} maxLength={20} placeholder={thingHint} onChange={(e) => setName(e.target.value)} /></label>
       <label className="field"><span>{why}</span><textarea value={text} maxLength={200} rows={3} placeholder={whyHint} onChange={(e) => setText(e.target.value)} /></label>

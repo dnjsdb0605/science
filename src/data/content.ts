@@ -23,6 +23,14 @@ import { sea } from './units/sea.ts';
 import { eco } from './units/eco.ts';
 import { weather } from './units/weather.ts';
 import { burn } from './units/burn.ts';
+import { sound } from './units/sound.ts';
+import { gas } from './units/gas.ts';
+import { heat } from './units/heat.ts';
+import { electric } from './units/electric.ts';
+import { germ } from './units/germ.ts';
+import { climate } from './units/climate.ts';
+import { energy } from './units/energy.ts';
+import { career } from './units/career.ts';
 
 /** 열린 단원의 내용. 새 단원은 여기에 더하고 curriculum.ts에 'ready'를 넣어요 */
-export const CONTENT: Record<string, UnitContent> = { force, animal, plant, life, magnet, water, land, micro, strata, light, solution, body, acid, motion, plantbody, earth, matter, night, mixture, season, sea, eco, weather, burn };
+export const CONTENT: Record<string, UnitContent> = { force, animal, plant, life, magnet, water, land, micro, strata, light, solution, body, acid, motion, plantbody, earth, matter, night, mixture, season, sea, eco, weather, burn, sound, gas, heat, electric, germ, climate, energy, career };

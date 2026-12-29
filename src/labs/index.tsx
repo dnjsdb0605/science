@@ -24,6 +24,14 @@ import { Airround, Coast, Globe, Landsea, Mudflat, Saltleft, Tide } from './sea.
 import { Ecosort, Foodchain, Foodweb, Nutrient, Pollute, Protect, Webloss } from './eco.tsx';
 import { Dewfog, Dewsort, Highlow, Seabreeze, Weatherlife, Weatherlog } from './weather.tsx';
 import { Afterburn, Candlejar, Changesort, Co2care, Flame, Ignite, Putout } from './burn.tsx';
+import { Forktouch, Loudness, Pitch, Quiet, Soundsort, Through } from './sound.tsx';
+import { Airtoy, Airweigh, Bottleheat, Gaskind, Gaslife, Gastest, Syringe } from './gas.tsx';
+import { Conduct, Convect, Keepwarm, Readtemp, Thermopick, Touchtemp, Waysort } from './heat.tsx';
+import { Batteries, Conductor, Emagnet, Emuse, Esafe, Litornot, Wirelight } from './electric.tsx';
+import { Coughway, Germkind, Germrule, Germway, Glitter, Spread, Washorder } from './germ.tsx';
+import { Actday, Climateeffect, Coolplay, Heatlog, Humanact, Oddweather, Searise } from './climate.tsx';
+import { Canloop, Ecohome, Renew, Ressort, Savesort, Shrink, Sunwind } from './energy.tsx';
+import { Futurefix, Jobask, Jobsci, Limits, Mycareer, Popchart, Solvestep } from './career.tsx';
 
 /** 실험 이름(LabInfo.id)과 화면을 이어요 */
 export const LABS: Record<string, ComponentType<LabProps>> = {
@@ -51,4 +59,12 @@ export const LABS: Record<string, ComponentType<LabProps>> = {
   ecosort: Ecosort, foodchain: Foodchain, foodweb: Foodweb, nutrient: Nutrient, pollute: Pollute, protect: Protect, webloss: Webloss,
   dewfog: Dewfog, dewsort: Dewsort, highlow: Highlow, seabreeze: Seabreeze, weatherlife: Weatherlife, weatherlog: Weatherlog,
   afterburn: Afterburn, candlejar: Candlejar, changesort: Changesort, co2care: Co2care, flame: Flame, ignite: Ignite, putout: Putout,
+  forktouch: Forktouch, loudness: Loudness, pitch: Pitch, quiet: Quiet, soundsort: Soundsort, through: Through,
+  airtoy: Airtoy, airweigh: Airweigh, bottleheat: Bottleheat, gaskind: Gaskind, gaslife: Gaslife, gastest: Gastest, syringe: Syringe,
+  conduct: Conduct, convect: Convect, keepwarm: Keepwarm, readtemp: Readtemp, thermopick: Thermopick, touchtemp: Touchtemp, waysort: Waysort,
+  batteries: Batteries, conductor: Conductor, emagnet: Emagnet, emuse: Emuse, esafe: Esafe, litornot: Litornot, wirelight: Wirelight,
+  coughway: Coughway, germkind: Germkind, germrule: Germrule, germway: Germway, glitter: Glitter, spread: Spread, washorder: Washorder,
+  actday: Actday, climateeffect: Climateeffect, coolplay: Coolplay, heatlog: Heatlog, humanact: Humanact, oddweather: Oddweather, searise: Searise,
+  canloop: Canloop, ecohome: Ecohome, renew: Renew, ressort: Ressort, savesort: Savesort, shrink: Shrink, sunwind: Sunwind,
+  futurefix: Futurefix, jobask: Jobask, jobsci: Jobsci, limits: Limits, mycareer: Mycareer, popchart: Popchart, solvestep: Solvestep,
 };
