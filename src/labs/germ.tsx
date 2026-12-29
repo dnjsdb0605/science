@@ -58,7 +58,7 @@ export function Glitter({ onDone }: LabProps) {
       </div>
       <Say>{!w ? '반짝이 가루를 병을 옮기는 아주 작은 것이라고 생각해요. 손을 어떻게 할까요?' : at < 4 ? `${w.id}로 했어요. 네 가지를 차례로 만져 봐요.` : w.n[0] ? '만진 곳마다 자국이 남았어요.' : '만진 곳에 자국이 남지 않았어요.'}</Say>
       {seen.length > 0 && <Log title="기록표: 묻은 자국" head={['손', ...TOUCHED]} rows={WASH.filter((x) => seen.includes(x.id)).map((x) => [x.id, ...x.n.map((k) => `${k}개`)])} />}
-      {seen.length === 3 && <Ask title="병을 옮기는 것을 가장 잘 막은 방법은 무엇인가요?" options={['물로만 씻기', '비누로 30초 씻기', '씻지 않기']} answer="비누로 30초 씻기" hint="자국이 가장 적은 줄을 찾아요." yes="맞아요. 비누로 30초 넘게 씻어야 손에 묻은 것이 잘 떨어져요." onRight={() => setFirst(true)} />}
+      {seen.length === 3 && <Ask title="병을 옮기는 것을 가장 잘 막은 방법은 무엇인가요?" options={['물로만 씻기', '비누로 30초 씻기', '씻지 않기']} answer="비누로 30초 씻기" hint="자국이 가장 적은 줄을 찾아요." yes="맞아요. 비누로 30초 이상 씻어야 손에 묻은 것이 잘 떨어져요." onRight={() => setFirst(true)} />}
       {first && <Ask title="씻지 않은 손으로 만진 문손잡이를 친구가 만지면 어떻게 될까요?" options={['친구의 손에도 묻을 수 있어요', '문손잡이가 깨끗해져요', '아무 일도 없어요']} answer="친구의 손에도 묻을 수 있어요" hint="자국은 손에서 물건으로 옮겨 갔어요. 그다음은 어디로 갈까요?" yes="맞아요. 그래서 여러 사람이 만지는 물건을 만진 뒤에는 손을 씻어요." onRight={() => setRight(true)} />}
     </>
   );
