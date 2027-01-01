@@ -26,6 +26,7 @@ export function Account({ user, saveState, streak, message, onClose, onSignOut }
   const [move, setMove] = useState(true);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [age, setAge] = useState<'' | 'over' | 'under'>(''); // 저장하지 않고, 창을 열 때마다 새로 물어요
 
   useEffect(() => {
     if (message && !box.current!.open) box.current!.showModal();
@@ -53,7 +54,7 @@ export function Account({ user, saveState, streak, message, onClose, onSignOut }
 
   return (
     <>
-      <button type="button" className="account" onClick={() => { setBusy(false); box.current!.showModal(); }} aria-haspopup="dialog">
+      <button type="button" className="account" onClick={() => { setBusy(false); setAge(''); box.current!.showModal(); }} aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
           <circle cx="12" cy="8" r="4.2" />
           <path d="M4 20.5c.8-4.4 3.8-6.5 8-6.5s7.2 2.1 8 6.5" />
@@ -78,16 +79,25 @@ export function Account({ user, saveState, streak, message, onClose, onSignOut }
             <h2 id="login-title">구글로 로그인</h2>
             {(message || failed) && <p className="login-alert" role="alert">{message || '로그인 화면을 열지 못했어요. 다시 눌러 주세요.'}</p>}
             <p>로그인하면 별과 관찰 수첩, 공부한 날이 저장돼서 <b>다른 기기에서도 이어서</b> 할 수 있어요. 로그인하지 않아도 공부는 그대로 할 수 있어요.</p>
-            <p className="login-care">14세 미만 학생은 <b>보호자의 동의를 받고</b> 로그인해 주세요.</p>
-            {hasGuest && (
+            <fieldset className="login-age">
+              <legend>만 나이를 골라 주세요. 로그인은 만 14세부터 할 수 있어요.</legend>
+              <div>
+                <label><input type="radio" name="age" checked={age === 'under'} onChange={() => setAge('under')} />14세 미만</label>
+                <label><input type="radio" name="age" checked={age === 'over'} onChange={() => setAge('over')} />14세 이상</label>
+              </div>
+            </fieldset>
+            <div role="status">
+              {age === 'under' && <p className="login-care">로그인하지 않고 바로 공부해요! 기록은 <b>이 기기에</b> 저장돼요.</p>}
+            </div>
+            {hasGuest && age === 'over' && (
               <label className="login-move">
                 <input type="checkbox" checked={move} onChange={(e) => setMove(e.target.checked)} />
                 <span>이 기기에서 공부한 기록을 내 계정으로 옮겨요<small>다른 친구가 공부한 기록이면 체크를 빼 주세요.</small></span>
               </label>
             )}
             <div className="login-buttons">
-              <button type="button" className="main-button" disabled={busy} onClick={go}>{busy ? '여는 중…' : '구글로 로그인'}</button>
-              <button type="button" className="sub-button" onClick={() => box.current!.close()}>닫기</button>
+              <button type="button" className="main-button" disabled={busy || age !== 'over'} onClick={go}>{busy ? '여는 중…' : '구글로 로그인'}</button>
+              <button type="button" className="sub-button" onClick={() => box.current!.close()}>{age === 'under' ? '공부하러 가기' : '닫기'}</button>
             </div>
             <p className="small"><a href="https://www.1you.kr/privacy/" target="_blank" rel="noopener">개인정보처리방침 보기</a></p>
           </>
